@@ -1,0 +1,170 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Partículas */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, white 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.2;
+    animation: estrelas 10s linear infinite;
+    z-index: -1;
+}
+
+@keyframes estrelas {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-50px);
+    }
+}
+
+.video-fundo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+
+    width: 350px;
+    padding: 40px;
+
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(20px);
+
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+        0 0 20px rgba(255,0,0,0.3),
+        0 0 40px rgba(0,0,255,0.2);
+
+    overflow: hidden;
+}
+
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+    font-weight: bold;
+
+    background: linear-gradient(
+        90deg,
+        #ff0000 30%,
+        #00aaff 70%
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitulo {
+    text-align: center;
+    margin-top: -20px;
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+    font-size: 1rem;
+    font-weight: bold;
+
+    background: linear-gradient(
+        90deg,
+        #ff0000 30%,
+        #00aaff 70%
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    color: white;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="email"],
+input[type="password"] {
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    outline: none;
+    font-size: 15px;
+
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+
+    transition: 0.3s;
+}
+
+input::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus {
+    transform: scale(1.02);
+    border-color: red;
+    box-shadow: 0 0 15px red;
+}
+
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        90deg,
+        #ff0000,
+        #8a2be2,
+        #0000ff
+    );
+
+    background-size: 300%;
+
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.4s;
+}
+
+button:hover {
+    background-position: right;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ff0000;
+}
+
+#mensagem {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+    color: white;
+}
